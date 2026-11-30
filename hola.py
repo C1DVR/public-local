@@ -1,5 +1,2 @@
-
-
-kubectl describe secret dh-spark-conf -n spark-ap91055-dev-ae4d7e92
-
-kubectl describe configmap spark-drv-dfa7aca216eb6fd2-conf-map -n spark-ap91055-dev-ae4d7e92
+table_name,layer,periodicity,is_disabled,retention
+t_sup_codndg_decifr,conformed,1234567,false,2
