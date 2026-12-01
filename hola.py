@@ -1,34 +1,17 @@
-def create_backup_taskgroup(
-    layer: str,
-    group_id: str,
-):
+def get_due_backups(
+    reference_date: date,
+    csv_key: str,
+    layers=("conformed", "reporting"),
+) -> List[BackupConfig]:
+    """
+    Load configuration and select backups
+    for the ETL reference date.
+    """
 
-    with TaskGroup(group_id=group_id) as tg:
+    configs = load_backup_config(csv_key)
 
-        load_config_task = PythonOperator(
-            task_id="load_config",
-            python_callable=load_config,
-            op_kwargs={
-                "layer": layer,
-            },
-        )
-
-        backup_task = PythonOperator(
-            task_id="execute_backups",
-            python_callable=execute_backups,
-            op_kwargs={
-                "config_task_id": load_config_task.task_id,
-            },
-        )
-
-        retention_task = PythonOperator(
-            task_id="apply_retention",
-            python_callable=execute_retention,
-            op_kwargs={
-                "config_task_id": load_config_task.task_id,
-            },
-        )
-
-        load_config_task >> backup_task >> retention_task
-
-    return tg
+    return select_due_backups(
+        configs=configs,
+        reference_date=reference_date,
+        layers=layers,
+    )
