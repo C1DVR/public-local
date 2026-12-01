@@ -1,13 +1,14 @@
-reference_date = context["logical_date"].date()
-
-dat_comp = conf.get("dat_comp")
-
-if dat_comp is not None:
-    reference_date = datetime.strptime(
-        str(dat_comp), "%Y%m%d"
-    ).date()
-
-elif "reference_date" in conf:
-    reference_date = date.fromisoformat(
-        conf["reference_date"]
-    )
+    return {
+        "layer": layer,
+        "reference_date": reference_date.isoformat(),
+        "dry_run": dry_run,
+        "retention_dry_run": retention_dry_run,
+        "configs": [
+            asdict(config)
+            for config in layer_configs
+        ],
+        "due_backups": [
+            asdict(config)
+            for config in due_backups
+        ],
+    }
