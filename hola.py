@@ -1,5 +1,5 @@
 
-def execute_backups(**context):
+def execute_retention(**context):
 
     payload = context["ti"].xcom_pull(
         task_ids="load_config"
@@ -12,27 +12,28 @@ def execute_backups(**context):
         payload["reference_date"]
     )
 
-    dry_run = payload["dry_run"]
+    dry_run = payload["retention_dry_run"]
     layer = payload["layer"]
 
     paths = PathBuilder()
 
     results = []
 
-    for config in payload["due_backups"]:
+    for config in payload["configs"]:
 
-        result = backup_table(
+        result = retention_table(
             paths=paths,
             layer=config["layer"],
             table_name=config["table_name"],
             reference_date=reference_date,
+            retention=config["retention"],
             dry_run=dry_run,
         )
 
         results.append(result)
 
     logger.info(
-        "Backup phase completed | layer=%s | "
+        "Retention phase completed | layer=%s | "
         "tables=%s | dry_run=%s",
         layer,
         len(results),
@@ -40,4 +41,3 @@ def execute_backups(**context):
     )
 
     return results
-
