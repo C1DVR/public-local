@@ -1,18 +1,15 @@
 
-def validate_backup_partition_prefix(prefix: str):
-
-    pattern = (
-        r"^data/"
-        r"(bkp_conformed_layer|bkp_reporting_layer)/"
-        r"[a-zA-Z0-9_]+/"
-        r"dat_comp_bkp=(\d{8})/$"
+if layer not in ("conformed", "reporting"):
+    raise ValueError(
+        f"Unsupported retention layer: {layer}"
     )
 
-    match = re.fullmatch(pattern, prefix)
+if type(retention) is not int or retention <= 0:
+    raise ValueError(
+        f"Invalid retention value: {retention}"
+    )
 
-    if not match:
-        raise ValueError(
-            f"Unsafe backup partition prefix: {prefix}"
-        )
-
-    datetime.strptime(match.group(2), "%Y%m%d")
+if not isinstance(dry_run, bool):
+    raise ValueError(
+        "Retention dry_run must be a boolean"
+    )
