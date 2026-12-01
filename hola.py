@@ -1,15 +1,26 @@
+from datetime import date
+from dataclasses import asdict, is_dataclass
 
-if layer not in ("conformed", "reporting"):
-    raise ValueError(
-        f"Unsupported retention layer: {layer}"
-    )
+from airflow.operators.python import PythonOperator
+from airflow.utils.task_group import TaskGroup
 
-if type(retention) is not int or retention <= 0:
-    raise ValueError(
-        f"Invalid retention value: {retention}"
-    )
+from shared.config.config import (
+    COS_DATA_BUCKET,
+    COS_TECH_BUCKET,
+    BACKUP_CONFIG_PATH,
+    get_logger,
+)
 
-if not isinstance(dry_run, bool):
-    raise ValueError(
-        "Retention dry_run must be a boolean"
-    )
+from shared.utils.utils import PathBuilder
+
+from shared.utils.backup_config_utils import (
+    load_backup_config,
+    select_due_backups,
+)
+
+from shared.utils.backup_service import (
+    backup_table,
+    retention_table,
+)
+
+logger = get_logger(__name__)
