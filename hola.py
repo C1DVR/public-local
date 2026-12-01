@@ -1,42 +1,24 @@
 
-def retention_table(
-    paths: PathBuilder,
-    layer: str,
-    table_name: str,
-    reference_date: date,
-    retention: int,
-    dry_run: bool = True,
-) -> dict:
-    """Apply retention policy to a backup table."""
+    retention_results = []
 
-    logger.info(
-        "Applying retention | table=%s | layer=%s "
-        "| retention=%s months | dry_run=%s",
-        table_name,
-        layer,
-        retention,
-        dry_run,
-    )
+    for config in configs:
 
-    if retention <= 0:
-        raise ValueError(
-            f"Invalid retention for {table_name}: {retention}"
+        if config.layer != layer:
+            continue
+
+        retention_result = retention_table(
+            paths=paths,
+            layer=config.layer,
+            table_name=config.table_name,
+            reference_date=reference_date,
+            retention=config.retention,
+            dry_run=retention_dry_run,
         )
 
-    result = apply_backup_retention(
-        client=cos_data,
-        paths=paths,
-        layer=layer,
-        table_name=table_name,
-        reference_date=reference_date,
-        retention=retention,
-        dry_run=dry_run,
-    )
+        retention_results.append(retention_result)
 
     logger.info(
-        "Retention completed | table=%s | result=%s",
-        table_name,
-        result,
+        "Retention completed | layer=%s | tables=%s",
+        layer,
+        len(retention_results),
     )
-
-    return result
