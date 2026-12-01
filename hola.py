@@ -1,43 +1,18 @@
 
-def execute_retention(**context):
+def validate_backup_partition_prefix(prefix: str):
 
-    payload = context["ti"].xcom_pull(
-        task_ids="load_config"
+    pattern = (
+        r"^data/"
+        r"(bkp_conformed_layer|bkp_reporting_layer)/"
+        r"[a-zA-Z0-9_]+/"
+        r"dat_comp_bkp=(\d{8})/$"
     )
 
-    if payload is None:
-        raise ValueError("Backup configuration not found")
+    match = re.fullmatch(pattern, prefix)
 
-    reference_date = date.fromisoformat(
-        payload["reference_date"]
-    )
-
-    dry_run = payload["retention_dry_run"]
-    layer = payload["layer"]
-
-    paths = PathBuilder()
-
-    results = []
-
-    for config in payload["configs"]:
-
-        result = retention_table(
-            paths=paths,
-            layer=config["layer"],
-            table_name=config["table_name"],
-            reference_date=reference_date,
-            retention=config["retention"],
-            dry_run=dry_run,
+    if not match:
+        raise ValueError(
+            f"Unsafe backup partition prefix: {prefix}"
         )
 
-        results.append(result)
-
-    logger.info(
-        "Retention phase completed | layer=%s | "
-        "tables=%s | dry_run=%s",
-        layer,
-        len(results),
-        dry_run,
-    )
-
-    return results
+    datetime.strptime(match.group(2), "%Y%m%d")
