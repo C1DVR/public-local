@@ -1,17 +1,13 @@
-def get_due_backups(
-    reference_date: date,
-    csv_key: str,
-    layers=("conformed", "reporting"),
-) -> List[BackupConfig]:
-    """
-    Load configuration and select backups
-    for the ETL reference date.
-    """
+reference_date = context["logical_date"].date()
 
-    configs = load_backup_config(csv_key)
+dat_comp = conf.get("dat_comp")
 
-    return select_due_backups(
-        configs=configs,
-        reference_date=reference_date,
-        layers=layers,
+if dat_comp is not None:
+    reference_date = datetime.strptime(
+        str(dat_comp), "%Y%m%d"
+    ).date()
+
+elif "reference_date" in conf:
+    reference_date = date.fromisoformat(
+        conf["reference_date"]
     )
