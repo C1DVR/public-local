@@ -1,43 +1,20 @@
 
-def execute_retention(**context):
-
-    payload = context["ti"].xcom_pull(
-        task_ids="load_config"
-    )
-
-    if payload is None:
-        raise ValueError("Backup configuration not found")
-
-    reference_date = date.fromisoformat(
-        payload["reference_date"]
-    )
-
-    dry_run = payload["retention_dry_run"]
-    layer = payload["layer"]
-
-    paths = PathBuilder()
-
-    results = []
-
-    for config in payload["configs"]:
-
-        result = retention_table(
-            paths=paths,
-            layer=config["layer"],
-            table_name=config["table_name"],
-            reference_date=reference_date,
-            retention=config["retention"],
-            dry_run=dry_run,
+        load_config_task = PythonOperator(
+            task_id="load_config",
+            python_callable=load_config,
+            op_kwargs={
+                "layer": layer,
+            },
         )
 
-        results.append(result)
+        backup_task = PythonOperator(
+            task_id="execute_backups",
+            python_callable=execute_backups,
+        )
 
-    logger.info(
-        "Retention phase completed | layer=%s | "
-        "tables=%s | dry_run=%s",
-        layer,
-        len(results),
-        dry_run,
-    )
+        retention_task = PythonOperator(
+            task_id="apply_retention",
+            python_callable=execute_retention,
+        )
 
-    return results
+        load_config_task >> backup_task >> retention_task
