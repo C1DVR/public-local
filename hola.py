@@ -1,26 +1,34 @@
-from datetime import date
-from dataclasses import asdict, is_dataclass
+def create_backup_taskgroup(
+    layer: str,
+    group_id: str,
+):
 
-from airflow.operators.python import PythonOperator
-from airflow.utils.task_group import TaskGroup
+    with TaskGroup(group_id=group_id) as tg:
 
-from shared.config.config import (
-    COS_DATA_BUCKET,
-    COS_TECH_BUCKET,
-    BACKUP_CONFIG_PATH,
-    get_logger,
-)
+        load_config_task = PythonOperator(
+            task_id="load_config",
+            python_callable=load_config,
+            op_kwargs={
+                "layer": layer,
+            },
+        )
 
-from shared.utils.utils import PathBuilder
+        backup_task = PythonOperator(
+            task_id="execute_backups",
+            python_callable=execute_backups,
+            op_kwargs={
+                "config_task_id": load_config_task.task_id,
+            },
+        )
 
-from shared.utils.backup_config_utils import (
-    load_backup_config,
-    select_due_backups,
-)
+        retention_task = PythonOperator(
+            task_id="apply_retention",
+            python_callable=execute_retention,
+            op_kwargs={
+                "config_task_id": load_config_task.task_id,
+            },
+        )
 
-from shared.utils.backup_service import (
-    backup_table,
-    retention_table,
-)
+        load_config_task >> backup_task >> retention_task
 
-logger = get_logger(__name__)
+    return tg
