@@ -1,78 +1,43 @@
 
-def load_config(layer: str, **context):
+def execute_backups(**context):
 
-    dag_run = context.get("dag_run")
-    conf = (dag_run.conf or {}) if dag_run else {}
-
-    dry_run = conf.get("dry_run", True)
-
-    retention_dry_run = conf.get(
-        "retention_dry_run", True
+    payload = context["ti"].xcom_pull(
+        task_ids="load_config"
     )
 
-    if not isinstance(dry_run, bool):
-        raise ValueError("dry_run must be a boolean")
+    if payload is None:
+        raise ValueError("Backup configuration not found")
 
-    if not isinstance(retention_dry_run, bool):
-        raise ValueError(
-            "retention_dry_run must be a boolean"
-        )
-
-    if dry_run and not retention_dry_run:
-        raise ValueError(
-            "Real retention is not allowed "
-            "during backup simulation"
-        )
-
-    reference_date = context["logical_date"].date()
-
-    if "reference_date" in conf:
-        reference_date = date.fromisoformat(
-            conf["reference_date"]
-        )
-
-    configs = load_backup_config(
-        csv_key=BACKUP_CONFIG_PATH,
+    reference_date = date.fromisoformat(
+        payload["reference_date"]
     )
 
-    layer_configs = [
-        config for config in configs
-        if config.layer == layer
-    ]
+    dry_run = payload["dry_run"]
+    layer = payload["layer"]
 
-    due_backups = select_due_backups(
-        configs=layer_configs,
-        reference_date=reference_date,
-        layers=(layer,),
-    )
+    paths = PathBuilder()
 
-    def serialize(config):
-        if is_dataclass(config):
-            return asdict(config)
+    results = []
 
-        return {
-            "layer": config.layer,
-            "table_name": config.table_name,
-            "retention": config.retention,
-        }
+    for config in payload["due_backups"]:
+
+        result = backup_table(
+            paths=paths,
+            layer=config["layer"],
+            table_name=config["table_name"],
+            reference_date=reference_date,
+            dry_run=dry_run,
+        )
+
+        results.append(result)
 
     logger.info(
-        "Configuration loaded | layer=%s | "
-        "tables=%s | due_backups=%s",
+        "Backup phase completed | layer=%s | "
+        "tables=%s | dry_run=%s",
         layer,
-        len(layer_configs),
-        len(due_backups),
+        len(results),
+        dry_run,
     )
 
-    return {
-        "layer": layer,
-        "reference_date": reference_date.isoformat(),
-        "dry_run": dry_run,
-        "retention_dry_run": retention_dry_run,
-        "configs": [
-            serialize(c) for c in layer_configs
-        ],
-        "due_backups": [
-            serialize(c) for c in due_backups
-        ],
-    }
+    return results
+
