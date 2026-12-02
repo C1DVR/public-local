@@ -1,9 +1,5 @@
-<!-- Hive Preprod -->
-<property>
-    <name>hive_preprod_user</name>
-    <value>{{ .hive_preprod_user | toString }}</value>
-</property>
-<property>
-    <name>hive_preprod_password</name>
-    <value>{{ .hive_preprod_password | toString }}</value>
-</property>
+nc -vz -w 10 s01vl9903582.fr.net.intra 8443
+nc -vz -w 10 s01vl9903583.fr.net.intra 8443
+
+nc -vz -w 10 s01vl9901262.fr.net.intra 8443
+nc -vz -w 10 s01vl9901263.fr.net.intra 8443
