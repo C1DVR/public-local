@@ -1,3 +1,6 @@
-table_name,layer,periodicity,is_disabled,retention
-t_sup_codndg_decifr,conformed,1234567,false,2
-t_ctr_codpra_decifr,reporting,1234567,false,2
+kubectl get secret secret-hdfs-site-ap91055 \
+  -n <namespace-prod> \
+  -o jsonpath='{.data.hdfs-site\.xml}' \
+  | base64 -d \
+  | grep -oE '<name>[^<]+</name>' \
+  | grep hive
