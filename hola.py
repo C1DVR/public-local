@@ -1,43 +1,32 @@
-if not periodicity:
-    raise ValueError(
-        f"Empty periodicity at line {line_number}"
-    )
+def is_backup_due(
+    config: BackupConfig,
+    reference_date: date,
+) -> bool:
+    """
+    Check whether a backup is due.
 
-if periodicity.upper().startswith("M:"):
-    monthly_values = periodicity[2:].split(";")
+    Weekly:
+        12345 -> Monday-Friday
+        6 -> Saturday
 
-    if (
-        not monthly_values
-        or any(
-            not value.strip().isdigit()
-            for value in monthly_values
-        )
-    ):
-        raise ValueError(
-            f"Invalid monthly periodicity "
-            f"at line {line_number}: {periodicity}"
-        )
+    Monthly:
+        M:1 -> 1st day of the month
+        M:1;15 -> 1st and 15th
+    """
 
-    monthly_days = [
-        int(value.strip())
-        for value in monthly_values
-    ]
+    if config.is_disabled:
+        return False
 
-    if any(
-        day < 1 or day > 31
-        for day in monthly_days
-    ):
-        raise ValueError(
-            f"Monthly periodicity days must be "
-            f"between 1 and 31 at line {line_number}"
-        )
+    periodicity = config.periodicity.strip()
 
-else:
-    if any(
-        c not in "1234567"
-        for c in periodicity
-    ):
-        raise ValueError(
-            f"Invalid weekly periodicity "
-            f"at line {line_number}: {periodicity}"
-        )
+    if periodicity.upper().startswith("M:"):
+        monthly_days = {
+            int(value.strip())
+            for value in periodicity[2:].split(";")
+        }
+
+        return reference_date.day in monthly_days
+
+    weekday = str(reference_date.isoweekday())
+
+    return weekday in periodicity
