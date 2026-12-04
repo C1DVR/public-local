@@ -1,13 +1,1 @@
-table_name,layer,periodicity,is_disabled,retention
-t_clt_codclt_decifr,conformed,1234567,false,2
-t_clt_codclt_decifr,reporting,1234567,false,2
-t_sup_codndg_decifr,conformed,1234567,false,2
-t_sup_codndg_decifr,reporting,1234567,false,2
-t_sup_rel_df_vdr,conformed,1234567,false,2
-t_sup_rel_df_vdr,reporting,1234567,false,2
-t_sup_rel_clt_pers,conformed,1234567,false,2
-t_sup_rel_clt_pers,reporting,1234567,false,2
-t_ctr_codpra_decifr,conformed,1234567,false,2
-t_ctr_codpra_decifr,reporting,1234567,false,2
-t_ctr_cc_maxi,conformed,12345,false,2
-t_ctr_cc_maxi,reporting,12345,false,2
+psql "host=pg002i015753.svc-np.paas.echonet port=4310 dbname=ibmclouddb user=TU_USUARIO sslmode=require"
