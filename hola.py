@@ -1,3 +1,11 @@
-HIVE_MIGRATION_VERSION="${HIVE_MIGRATION_VERSION:-0.1.0}"
+{
+    "raw_to_conformed": "0.4",
+    "query_engine": "1.0.0",
+    "defaultbox_pivot": "0.4",
+    "defaultbox_cqs": "0.4",
+    "calceng_score": "0.17.0"
+}
 
-PATH_JAR="s3a://bu002i012003/ap91055/${HIVE_MIGRATION_VERSION}-hive-migration/hive-migration.jar"
+
+Active Spark JAR versions deployed in the COS TECH bucket.
+Allows version selection and rollback without redeploying Airflow DAGs.
