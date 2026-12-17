@@ -1,3 +1,4 @@
-JAR_FILE_PATH = f"s3a://{COS_TECH_BUCKET}/{TECH_JARS['hive_migration']}"
-
-"jar_file_path": f"s3a://{COS_TECH_BUCKET}/{TECH_JARS['hive_migration']}",
+kubectl run curl-test \
+  --image=fr2.icr.io/ap27661-hprd/spark-bnpp:3.4-4.1 \
+  --restart=Never \
+  --command -- sleep 3600
