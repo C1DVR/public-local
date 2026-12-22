@@ -1,1 +1,4 @@
-kubectl run curl-test --image=fr2.icr.io/ap27661-hprd/spark-bnpp:3.4-4.1 --restart=Never --command -- sleep 3600
+# Override the default GPG key path when provided by Airflow
+if [[ "$SELECTED_SCRIPT" == "pre_ingestion" && -n "${VAULT_KEY_REF:-}" ]]; then
+    export VAULT_CYPHER_PATH="$VAULT_KEY_REF"
+fi
