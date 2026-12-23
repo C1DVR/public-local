@@ -36,6 +36,8 @@ t_eve_tsm_ctx,conformed,12345,false,2
 t_eve_usc_ctx,conformed,12345,false,2
 t_eve_cp,conformed,12345,false,2
 t_ctr_cp_alt,conformed,12345,false,2
+t_sup_codndg_decifr,conformed,1234567,false,2
+t_ctr_codpra_decifr,conformed,1234567,false,2
 t_clt,reporting,123456,false,4
 t_ctr_amm,reporting,12345,false,4
 t_ctr_amm_lea,reporting,12345,false,4
@@ -63,3 +65,19 @@ t_org_age,reporting,12345,false,4
 t_sup,reporting,1234567,false,4
 t_sup_rel_clt_pers,reporting,1234567,false,4
 t_sup_rel_df_vdr,reporting,1234567,false,4
+t_sup_codndg_decifr,reporting,1234567,false,2
+t_ctr_codpra_decifr,reporting,1234567,false,2
+
+
+t_sup_codndg_decifr,conformed,1234567,false,2
+t_ctr_codpra_decifr,conformed,1234567,false,2
+t_sup_codndg_decifr,reporting,1234567,false,2
+t_ctr_codpra_decifr,reporting,1234567,false,2
+
+Hi Alberto, I prepared the full PROD backup configuration using the current AS-IS configuration for Conformed and Curr Risk/Reporting.
+
+I also added t_sup_codndg_decifr and t_ctr_codpra_decifr, since they are already available in PROD but I could not find them in the AS-IS lists you shared. For now, I used the previous temporary configuration for them (periodicity=1234567, retention=2).
+
+Could you please confirm the correct periodicity and retention values for these two tables?
+
+We should also review whether the list is complete and add the DefaultBox tables/configuration, since they are not included in the current AS-IS files.
