@@ -1,33 +1,386 @@
-snapshot	dat_comp
-t_clt_crif_cc_snps	N/A
-t_clt_crif_crt_snps	N/A
-t_clt_snps	20261111
-t_ctr_amm_lea_snps	20261111
-t_ctr_amm_snps	20261111
-t_ctr_ann99_snps	20261111
-t_ctr_bf5_ant_snps	20261111
-t_ctr_bf5_sin_snps	20261111
-t_ctr_bf5_snps	20261111
-t_ctr_cc_maxi_snps	20261111
-t_ctr_cc_snps	20261111
-t_ctr_cp_snps	20261111
-t_ctr_cqs_atc_snps	20261111
-t_ctr_cqs_rtd_snps	20261111
-t_ctr_ctx_snps	20261111
-t_ctr_df_snps	20261111
-t_ctr_lea_rtd_snps	20261111
-t_ctr_lea_snps	20261111
-t_eve_azz_snps	20261111
-t_eve_carper_snps	20261111
-t_eve_fincppr_snps	20261110
-t_eve_mvtcont_snps	20261110
-t_eve_riacq_snps	20261111
-t_eve_rip_snps	20261111
-t_eve_sosp_snps	20261111
-t_eve_tsm_ctx_snps	20261126
-t_eve_usc_ctx_snps	20261111
-t_eve_var_pos_snps	20261111
-t_sup_rel_clt_pers_snps	20261111
-t_sup_rel_df_vdr_snps	20261111
-t_sup_snps	20261111
-t_eve_cp_snsp	20261111
+{
+    "t_clt_crif_cc_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_clt_crif_crt_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_clt_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_ctr_amm_lea_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_ctr_amm_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_ctr_ann99_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_ctr_bf5_ant_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_ctr_bf5_sin_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_ctr_bf5_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_ctr_cc_maxi_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_ctr_cc_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_ctr_cp_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_ctr_cqs_atc_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_ctr_cqs_rtd_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_ctr_ctx_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_ctr_df_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_ctr_lea_rtd_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_ctr_lea_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_eve_azz_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_eve_carper_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_eve_fincppr_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_eve_mvtcont_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_eve_riacq_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_eve_rip_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_eve_sosp_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_eve_tsm_ctx_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_eve_usc_ctx_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_eve_var_pos_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_sup_rel_clt_pers_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_sup_rel_df_vdr_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_sup_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    },
+    "t_eve_cp_snps": {
+        "DRIVER_CORES": "1",
+        "DRIVER_MEMORY": "4g",
+        "DYNAMIC_ALLOCATION": "false",
+        "EXECUTORS_CORE": "1",
+        "EXECUTORS_MEMORY": "8g",
+        "DA_INITIAL_EXECUTORS": "1",
+        "DA_MAX_EXECUTORS": "2",
+        "DA_MIN_EXECUTORS": "1",
+        "NUM_EXECUTORS": "2",
+        "MEMORY_OVERHEAD_FACTOR": "0.1"
+    }
+}
