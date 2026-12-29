@@ -1,35 +1,5 @@
-reporting_to_history = FileQueryOperator(
-    task_id="reporting_to_history",
-    trigger_rule=TriggerRule.NONE_FAILED,
-    cos_config=cos_config,
-    bash_command="reporting_to_history_spark_submit.sh",
-    dat_comp="{{ ti.xcom_pull(task_ids='" + f"{TG_NAME}{flow_name}.init_snapshot_run" + "')['dat_comp'] }}",
-    cleanup_temp_before_run=True,
-    params={
-        "SparkToken": SPARK_TOKEN,
-        "SparkTenant": SPARK_TENANT,
-        "SparkMasterUrl": SPARK_MASTER_URL,
-        "TempOutputPath": QUERY_OPERATOR_TEMP_OUTPUT_PATH,
-        "Env": VAR_ENVIRONMENT,
-        "QueryFilePath": REPORTING_TO_HISTORY_QUERY_PATH,
-        "SparkSubmitName": "reporting_to_history_" + flow_name,
-        "CodeApp": CODE_APP,
-        "ContainerImage": SPARK_CONTAINER_IMAGE,
-        "ImagePullSecrets": SPARK_IMAGE_PULL_SECRETS,
-        "JarFilePath": paths.tech_jar_path("query_engine"),
-        "HadoopConfSecret": HADOOP_CONF_SECRET,
-        "HadoopConfMountPath": HADOOP_CONF_MOUNT_PATH,
-        "HomeProperties": PROPERTIES_PATH,
-        "DriverCores": cluster_settings["DRIVER_CORES"],
-        "DriverMemory": cluster_settings["DRIVER_MEMORY"],
-        "NumExecutors": cluster_settings["NUM_EXECUTORS"],
-        "ExecutorsCore": cluster_settings["EXECUTORS_CORE"],
-        "ExecutorsMemory": cluster_settings["EXECUTORS_MEMORY"],
-        "DynamicAllocation": cluster_settings.get("DYNAMIC_ALLOCATION", "false"),
-        "MinExecutors": cluster_settings.get("DA_MIN_EXECUTORS", "1"),
-        "InitialExecutors": cluster_settings.get("DA_INITIAL_EXECUTORS", "1"),
-        "MaxExecutors": cluster_settings.get("DA_MAX_EXECUTORS", "2"),
-        "MemoryOverheadFactor": cluster_settings.get("MEMORY_OVERHEAD_FACTOR", "0.1"),
-    },
-    do_xcom_push=True
-)
+DYNAMIC_ALLOCATION=${DYNAMIC_ALLOCATION:-false}
+DA_MIN_EXECUTORS=${DA_MIN_EXECUTORS:-1}
+DA_INITIAL_EXECUTORS=${DA_INITIAL_EXECUTORS:-1}
+DA_MAX_EXECUTORS=${DA_MAX_EXECUTORS:-2}
+MEMORY_OVERHEAD_FACTOR=${MEMORY_OVERHEAD_FACTOR:-0.1}
