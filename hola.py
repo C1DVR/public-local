@@ -1,41 +1,50 @@
-DYNAMIC_ALLOCATION=${DYNAMIC_ALLOCATION:-false}
-DA_MIN_EXECUTORS=${DA_MIN_EXECUTORS:-1}
-DA_INITIAL_EXECUTORS=${DA_INITIAL_EXECUTORS:-1}
-DA_MAX_EXECUTORS=${DA_MAX_EXECUTORS:-2}
-MEMORY_OVERHEAD_FACTOR=${MEMORY_OVERHEAD_FACTOR:-0.1}
+Hi Fabrizio,
 
+I’ve tested all 32 snapshot TaskGroups and identified 8 with execution issues. I’ve also cross-checked the three anagrafica files and the related conformed-to-reporting SQL queries.
 
-DYNAMIC_ALLOCATION="{{ params.DynamicAllocation }}"
-DA_MIN_EXECUTORS="{{ params.MinExecutors }}"
-DA_INITIAL_EXECUTORS="{{ params.InitialExecutors }}"
-DA_MAX_EXECUTORS="{{ params.MaxExecutors }}"
-MEMORY_OVERHEAD_FACTOR="{{ params.MemoryOverheadFactor }}"
+Below is a summary of the issues, proposed fixes and open points to discuss.
 
-echo "Dynamic allocation: $DYNAMIC_ALLOCATION"
-echo "Min executors: $DA_MIN_EXECUTORS"
-echo "Initial executors: $DA_INITIAL_EXECUTORS"
-echo "Max executors: $DA_MAX_EXECUTORS"
-echo "Memory overhead factor: $MEMORY_OVERHEAD_FACTOR"
+1. Missing SQL queries
 
-$SPARK_SUBMIT \
-    --master $SPARK_MASTER_URL \
-    --deploy-mode cluster \
-    --name $SPARK_NAME \
-    --driver-cores $DRIVER_CORES \
-    --driver-memory $DRIVER_MEMORY \
-    --num-executors $NUM_EXECUTORS \
-    --executor-cores $EXECUTORS_CORE \
-    --executor-memory $EXECUTORS_MEMORY \
-    --class it.findomestic.QueryEngine.QueryEngine \
-    ${SPARK_CONF_TENANT} \
-    --conf "spark.dynamicAllocation.enabled=${DYNAMIC_ALLOCATION}" \
-    --conf "spark.dynamicAllocation.minExecutors=${DA_MIN_EXECUTORS}" \
-    --conf "spark.dynamicAllocation.initialExecutors=${DA_INITIAL_EXECUTORS}" \
-    --conf "spark.dynamicAllocation.maxExecutors=${DA_MAX_EXECUTORS}" \
-    --conf "spark.driver.memoryOverheadFactor=${MEMORY_OVERHEAD_FACTOR}" \
-    --conf "spark.executor.memoryOverheadFactor=${MEMORY_OVERHEAD_FACTOR}" \
-    --conf "spark.executor.extraJavaOptions=${SPARK_EXTRA_JAVA_OPTIONS}" \
-    --conf "spark.driver.extraJavaOptions=${SPARK_EXTRA_JAVA_OPTIONS}" \
-    $JAR_FILE \
-    $TEMP_OUTPUT_PATH \
-    "$QUERY"
+* t_ctr_cqs_atc_snps
+* t_ctr_cqs_rtd_snps
+
+Both fail with a NoSuchKey exception when retrieving the SQL file from the technical bucket. I’ve already requested the missing queries.
+
+2. Reporting anagrafica inconsistencies
+
+I’ve identified the following candidate changes in dlk_anagrafica_reporting_etl.csv:
+
+* t_eve_carper: The current producer, conformed.t_eve_carper, is not registered in the ETL anagrafica. I would replace it with conformed.t_eve_carper_gior. Should we also include the UNAT producer? Its SQL only writes to t_ctr_carper, and there is also a naming discrepancy between the SQL filename and the registered ETL flow.
+* t_eve_tsm_ctx: The reporting entry is missing. The three potential producers are conformed.t_eve_tsm_ctx, conformed.t_eve_tsm_ctx2 and conformed.t_eve_tsm_ctx_prime. All three SQL queries write to t_eve and t_eve_ctr with cod_ev = 5. Should the snapshot wait for all three producers, considering their different scheduling dates?
+* t_eve_usc_ctx: The reporting entry is missing. I would add:
+    t_eve_usc_ctx,true,[conformed.t_eve_usc_ctx]
+* t_eve_mvtcont: The reporting entry is missing. I’ve confirmed that t_eve_mvt.sql writes to t_eve_mvtcont in reporting, so I would add:
+    t_eve_mvtcont,true,[conformed.t_eve_mvt]
+* t_eve_cp: I would add the following logical reporting dependency:
+    t_eve_cp,true,[conformed.t_eve_cp]
+
+3. Missing snapshot anagrafica entries
+
+The following two snapshots are defined in the DAG but missing from dlk_anagrafica_riskdb_snapshot.csv.
+
+My proposed configurations are:
+
+* t_eve_mvtcont_snps,true,MONTHLY,,[-1],,[reporting.t_eve_mvtcont]
+* t_eve_cp_snps,true,MONTHLY,,[-1],,[reporting.t_eve_cp]
+
+Could you confirm whether any additional DefaultBox pivot dependencies are required for these two snapshots?
+
+4. Upstream ETL failure
+
+* t_clt_crif_crt_snps
+
+The scheduling mechanism correctly resolves the expected upstream dat_comp to 20261112, since t_clt_crif_crt is scheduled on the 12th of each month. However, the corresponding ETL execution is in ERROR status, so we need to investigate that failure.
+
+5. Additional SQL check
+
+In t_eve_cp.sql, the INSERT into t_eve_ctr filters cod_ev values 44, 45 and 46, while the INSERT into t_eve does not apply the same filter. Could you confirm whether this is intentional?
+
+I’d like to validate these open points with you before deploying the configuration fixes and rerunning the affected snapshots.
+
+Thanks!
