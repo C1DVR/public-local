@@ -1,12 +1,15 @@
-t_eve_tsm_ctx_snps,true,MONTHLY,,[-1],,[conformed.t_eve_tsm_ctx;conformed.t_eve_tsm_ctx_prime;defaultbox.t_def_pivot_clcp]
-
-t_eve_cp_snps,true,MONTHLY,,[-1],,[conformed.t_eve_cp;defaultbox.t_def_pivot_cqs]
-
-t_eve_usc_ctx_snps,true,MONTHLY,,[-1],,[conformed.t_eve_usc_ctx;defaultbox.t_def_pivot_clcp]
-
-t_eve_mvtcont_snps,true,MONTHLY,,[-1],,[reporting.t_eve_mvt;defaultbox.t_def_pivot_cqs]
-
-reporting etl
-
-t_eve_mvtcont_snps,true,MONTHLY,,[-1],,[reporting.t_eve_mvt;defaultbox.t_def_pivot_cqs]
-t_eve_mvt,true,[conformed.t_eve_mvtcont]
+SELECT
+    name_process,
+    dat_comp,
+    status,
+    num_rows,
+    dat_elab
+FROM dlk_monit_proc
+WHERE name_process IN (
+    'history.t_eve_carper_snps',
+    'history.t_eve_sosp_snps',
+    'history.t_eve_azz_snps',
+    'history.t_ctr_cqs_atc_snps'
+)
+AND dat_comp = '20261130'
+ORDER BY name_process, dat_elab DESC;
